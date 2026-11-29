@@ -8,7 +8,21 @@ import { apiGetList } from "../lib/api";
 // This type helps us sort our data
 type SortDirection = "asc" | "desc" | null;
 
+// Shown in place of the certificates table for the beta, until makerspaces connect their training records.
 export default function MyTrainings() {
+  return (
+    <>
+      <DashboardNavBar />
+      <div style={{ padding: "24px" }}>
+        <h1 style={{ marginBottom: "24px", color: "#1f2937" }}>My Certificates</h1>
+        <p className="text-lg italic text-neutral-500">Training records will appear here as makerspaces connect.</p>
+      </div>
+    </>
+  );
+}
+
+// The full certificates table, hidden for the beta. Exported so it still type-checks; render it from MyTrainings to restore it.
+export function MyTrainingsTable() {
   // Get the current user's session from our app context
   const { profile } = useAppContext();
   

@@ -107,7 +107,7 @@ const useMakerProfileData = () => {
 };
 
 function MakerProfile() {
-    const { profile, userCredentials, pinnedEquipment, equipmentImages, issueReports, wishlistedCredentialModels, loading, errorMessage } = useMakerProfileData();
+    const { profile, /* userCredentials, */ pinnedEquipment, equipmentImages, /* issueReports, */ wishlistedCredentialModels, loading, errorMessage } = useMakerProfileData();
     
     return (
         <>
@@ -133,7 +133,9 @@ function MakerProfile() {
                                         </Link>
                                     </Button>
                                 </CardHeader>
-                                <CardContent className="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] auto-rows-fr gap-6">
+                                <CardContent>
+                                    <p className="text-lg italic text-neutral-500">Certification records will appear here as makerspaces connect.</p>
+                                    {/* Hidden for the beta until makerspaces connect their training records.
                                     {
                                         userCredentials.map(
                                             (uc) =>
@@ -153,6 +155,7 @@ function MakerProfile() {
                                             </Card>
                                         )
                                     }
+                                    */}
                                     
                                 </CardContent>
                                 
@@ -193,7 +196,7 @@ function MakerProfile() {
                         </section>
                         <Card className="min-h-80 pt-0">
                             <CardHeader className="flex flex-row justify-between px-12 py-3 bg-navy-blue">
-                                <CardTitle className="text-2xl font-bold text-white">Wishlist</CardTitle>
+                                <CardTitle className="text-2xl font-bold text-white">Wishlisted Credentials</CardTitle>
                                 <Button className="bg-maize text-black">
                                     <Link to={`trainings`}>
                                         Explore All Trainings
@@ -229,6 +232,8 @@ function MakerProfile() {
                                 <CardTitle className="text-2xl font-bold text-white">Issue Reports</CardTitle>
                             </CardHeader>
                             <CardContent>
+                                <p className="text-lg italic text-neutral-500">Issue reports will appear here as makerspaces connect.</p>
+                                {/* Hidden for the beta until makerspaces start receiving issue reports.
                                 {
                                     issueReports.map(
                                         (ir) =>
@@ -254,6 +259,7 @@ function MakerProfile() {
                                         </Card>
                                     )
                                 }
+                                */}
                                 
                             </CardContent>
                             

@@ -26,7 +26,7 @@ import AdminDashboardUsageStatsUser from "../pages/AdminDashboardUsageStatsUser"
 import ReportDetail from "../pages/ReportDetail";
 import SkillTreeVisual from "../pages/SkillTreeVisual";
 import CredentialModelDetail from "../pages/CredentialModelDetail";
-import ReportIssue from "@/pages/ReportIssue";
+// import ReportIssue from "@/pages/ReportIssue";
 import CompleteProfile from "@/pages/CompleteProfile";
 import React from "react";
 
@@ -48,7 +48,7 @@ const routes = [
                     { path: 'makerspace-detail/:id', element: <MakerspaceDetail /> },
                     { path: 'equipment', element: <EquipmentCatalog /> },
                     { path: 'equipment-detail/:id', element: <EquipmentDetail /> },
-                    { path: 'report-issue', element: <ReportIssue /> },
+                    // { path: 'report-issue', element: <ReportIssue /> },
                     { path: 'dashboard', element: <MakerProfile /> },
                     { path: 'dashboard/my-trainings', element: <MyTrainings /> },
                     {

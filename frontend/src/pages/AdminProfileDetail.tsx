@@ -7,6 +7,7 @@ import styles from '../styles/adminProfileDetail.module.css';
 import AdminCredentialListItem from "../components/AdminCredentialListItem";
 import labels from "../constants/labels";
 import SearchIcon from '@mui/icons-material/Search';
+import SeeMoreButton from "../components/SeeMoreButton";
 
 const useAdminProfileDetailData = () => {
     const { id } = useParams();
@@ -20,7 +21,7 @@ const useAdminProfileDetailData = () => {
     useEffect(() => {
         const timeout = setTimeout(() => setDebouncedSearchValue(searchValue), 500);
 
-        return clearTimeout(timeout);
+        return () => clearTimeout(timeout);
     }, [searchValue]);
 
     useEffect(() => {
@@ -39,7 +40,7 @@ const useAdminProfileDetailData = () => {
                 const data = await apiGetList<AdminCredential>('/view-credentials-admin/', {
                     recipient_user_id: id,
                     search: debouncedSearchValue || undefined,
-                    limit: searchLimit,
+                    page_size: searchLimit,
                 });
                 setCredentials(data);
             }
@@ -78,7 +79,7 @@ function AdminProfileDetail() {
                     </div>
                     <div className={styles["search-bar"]}>
                         <SearchIcon />
-                        <input type="text" value={searchValue} placeholder="Search by certificate name, certificate status, or completion date" className={styles["text-field"]} onChange={(e) => setSearchValue(e.target.value)} />
+                        <input type="text" value={searchValue} placeholder="Search by certificate name or completion date" className={styles["text-field"]} onChange={(e) => setSearchValue(e.target.value)} />
                     </div>
                     <div className={styles["column-names"]}>
                         <p className={styles["column-name"]}>Certificate Name</p>
@@ -96,7 +97,7 @@ function AdminProfileDetail() {
                             <p className="text-center mt-16 mb-12">Results 1-{credentials.length}</p>
                             {
                                 credentials.length === searchLimit &&
-                                <button type="button" className="block mx-auto bg-arb-blue text-[#fff] py-3 px-5 rounded-3xl hover:bg-arb-blue-hover cursor-pointer" onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)}>See More</button>
+                                <SeeMoreButton onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)} />
                             }
                         </>
                     }

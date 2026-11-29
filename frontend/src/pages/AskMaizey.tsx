@@ -7,7 +7,7 @@ function AskMaizey() {
             <a href={MAIZEY_URL} target="_blank" rel="noopener noreferrer" className="self-end text-sm underline">
                 Open Maizey in a new tab
             </a>
-            <iframe src={MAIZEY_URL} title="Ask Maizey" className="w-full flex-1 rounded border-0" allow="clipboard-read; clipboard-write" />
+            {/* <iframe src={MAIZEY_URL} title="Ask Maizey" className="w-full flex-1 rounded border-0" allow="clipboard-read; clipboard-write" /> */}
         </div>
     );
 }

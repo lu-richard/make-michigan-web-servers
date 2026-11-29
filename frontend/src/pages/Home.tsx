@@ -15,10 +15,11 @@ function Home() {
                 <ul className="text-[1.35rem] font-semibold pl-5 list-disc">
                     <li className="mt-10 mb-3">Explore every publicly-available U-M makerspace</li>
                     <li className="my-3">See guided training pathways to know exactly what’s needed for access</li>
-                    <li className="my-3">Track your certifications through a personal dashboard</li>
+                    <li className="my-3">Receive real-time support from a custom U-M Maizey AI assistant</li>
+                    {/* <li className="my-3">Track your certifications through a personal dashboard</li>
                     <li className="my-3">Receive real-time support from a custom U-M Maizey AI assistant</li>
                     <li className="my-3">Report issues such as broken tools or missing supplies</li>
-                    <li className="my-3">Contribute to safer, more confident maker communities</li>
+                    <li className="my-3">Contribute to safer, more confident maker communities</li> */}
                 </ul>
             </div>
             <div className="flex justify-center items-center mb-12">

@@ -8,6 +8,7 @@ import { apiGetList } from "../lib/api";
 import Loading from "./Loading";
 import IssueReportCard from "../components/IssueReportCard";
 import SearchIcon from '@mui/icons-material/Search';
+import SeeMoreButton from "../components/SeeMoreButton";
 
 const useAdminDashboardReportsData = () => {
     const [searchValue, setSearchValue] = useState("");
@@ -28,7 +29,7 @@ const useAdminDashboardReportsData = () => {
             try {
                 const issueReports = await apiGetList<IssueReportCardData>('/view-issue-report-cards/', {
                     search: debouncedSearchValue || undefined,
-                    limit: searchLimit,
+                    page_size: searchLimit,
                 });
                 
                 setIssueReports(issueReports);
@@ -87,7 +88,7 @@ function AdminDashboardReports() {
                             <p className="text-center mt-16 mb-12">Results 1-{issueReports.length}</p>
                             {
                                 issueReports.length === searchLimit &&
-                                <button type="button" className="block mx-auto bg-arb-blue text-[#fff] py-3 px-5 rounded-3xl hover:bg-arb-blue-hover cursor-pointer" onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)}>See More</button>
+                                <SeeMoreButton onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)} />
                             }
                         </ul>
                     }

@@ -5,7 +5,7 @@ import type { ProfileData } from '../types/types';
 import { apiGetList } from '../lib/api';
 import Loading from './Loading';
 import AdminProfileListItem from '../components/AdminProfileListItem';
-import { Button } from '@/components/ui/button';
+import SeeMoreButton from "../components/SeeMoreButton";
 
 const useAdminDashboardTrainingData = () => {
     const [profiles, setProfiles] = useState<ProfileData[]>([]);
@@ -76,7 +76,7 @@ function AdminDashboardTraining() {
                             <p className={styles["num-results"]}>Results 1 - {profiles.length}</p>
                             {
                                 profiles.length === searchLimit &&
-                                <Button onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)}>See More</Button>
+                                <SeeMoreButton onClick={() => setSearchLimit((searchLimit) => searchLimit + 10)} />
                             }
                         </> :
                         <p className={styles["no-results-message"]}>No results found.</p>
