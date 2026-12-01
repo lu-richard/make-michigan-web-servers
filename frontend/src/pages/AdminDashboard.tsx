@@ -4,7 +4,7 @@ import { Outlet, Link } from 'react-router-dom';
 function AdminDashboard() {
     return (
         <>
-            <div className="flex items-center mb-6 px-28 bg-main-bg drop-shadow-sm">
+            <div className="flex items-center mb-6 px-4 md:px-28 overflow-x-auto whitespace-nowrap bg-main-bg drop-shadow-sm">
                 <Link to='/admindashboard' className="group relative mr-10 text-text">
                     <p className="p-5">Reports</p>
                     <div className="w-full h-1 bg-navy-blue absolute bottom-0 max-h-0 group-hover:max-h-none hover:text-navy-blue"></div>

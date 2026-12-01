@@ -91,15 +91,15 @@ function CredentialModelDetail() {
                 loading || !selectedMakerspace ? <div className="h-[80vh]"><Loading /></div> :
                 credentialModel ?
                 <div className="relative w-full h-full">
-                    <button className="absolute right-12 top-6 text-white" onClick={() => wishlistCredentialModel()}>
+                    <button className="absolute right-4 md:right-12 top-6 text-white" onClick={() => wishlistCredentialModel()}>
                         {isWishlisted ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                         <p className="text-sm">{isWishlisted ? "Un-Wishlist" : "Wishlist"}</p>
                     </button>
                     <Link to="/dashboard/trainings" className="absolute top-5 left-5 text-[#fff]">
                         <ArrowBackIosIcon />
                     </Link>
-                    <div className="bg-arb-blue py-16 pl-24 pr-32 text-[#fff]">
-                        <div className="flex justify-between items-center mb-3">
+                    <div className="bg-arb-blue pt-14 pb-10 md:py-16 px-6 md:pl-24 md:pr-32 text-[#fff]">
+                        <div className="flex flex-col md:flex-row gap-2 justify-between md:items-center mb-3">
                             <h1 className="text-3xl font-semibold max-w-130">{credentialModel["credential_model_name"]}</h1>
                             <div>
                                 <h3 className="text-xl font-semibold">Prerequisites:</h3>
@@ -126,7 +126,7 @@ function CredentialModelDetail() {
                         <h4 className="text-xl">{selectedMakerspace!.building}</h4>
                         <p className="text-lg font-light">{selectedMakerspace!.rooms?.map((room, index) => <span key={room}>{room}{index < selectedMakerspace!.rooms!.length - 1 && ', '}</span>)}</p>
                     </div>
-                    <div className="py-16 pl-24 pr-32 flex justify-center gap-20">
+                    <div className="py-10 md:py-16 px-6 md:pl-24 md:pr-32 flex flex-col md:flex-row justify-center gap-10 md:gap-20">
                         <section className="flex-2">
                             <h3 className="text-xl text-navy-blue font-semibold">Description:</h3>
                             <DescriptionText text={credentialModel.description} className="text-xl" />

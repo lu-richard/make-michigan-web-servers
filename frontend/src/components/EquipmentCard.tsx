@@ -8,6 +8,7 @@ import BookmarkIcon from '@mui/icons-material/Bookmark';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import { apiPost, apiDelete } from "@/lib/api";
 import { useAppContext } from "@/context/AppContext";
+import labels from "@/constants/labels";
 
 function EquipmentCard({ equipmentCard, initIsPinned }: { equipmentCard: EquipmentCardData, initIsPinned: boolean }) {
     const equipmentDetailPath = `/equipment-detail/${equipmentCard["equipment_id"]}`;
@@ -62,7 +63,7 @@ function EquipmentCard({ equipmentCard, initIsPinned }: { equipmentCard: Equipme
                     <p>{equipmentCard.rooms?.map((room, index) => <span key={room}>{room}{index < equipmentCard.rooms!.length - 1 && ', '}</span>)}</p>
                 </div>
                 <p className="mt-6 underline">Functions</p>
-                <p>{equipmentCard.capabilities?.map((capability, index) => <span key={index}>{capability}{index < equipmentCard.capabilities!.length - 1 && ', '}</span>)}</p>
+                <p>{equipmentCard.capabilities?.map((capability, index) => <span key={index}>{labels[capability as keyof typeof labels] ?? capability}{index < equipmentCard.capabilities!.length - 1 && ', '}</span>)}</p>
             </Link>
         </div>
     );

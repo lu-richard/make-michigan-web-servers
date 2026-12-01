@@ -4,6 +4,7 @@ import { useAppContext } from '../context/AppContext';
 import { useState, useEffect, useRef } from 'react';
 import Logo from '../assets/pngs/logo.png';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import MenuIcon from '@mui/icons-material/Menu';
 import { DropdownMenu, DropdownMenuSeparator, DropdownMenuLabel, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from '../components/ui/dropdown-menu';
 import { Button } from './ui/button';
 
@@ -39,6 +40,7 @@ function Navbar() {
     const findButtonRef = useRef<HTMLButtonElement>(null);
     const ProfileHomePath = `/profile-detail/${profile!["user_id"]}`;
     const [tabOpen, setTabOpen] = useState<number | null>(null);
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const signOutUser = () => {
         window.location.href = `/redirect_uri?logout=${encodeURIComponent(`${window.location.origin}/logout`)}`;
@@ -60,11 +62,12 @@ function Navbar() {
     }, []);
 
     return (
-        <nav className="flex items-center justify-between gap-8 px-12 py-6 bg-navy-blue text-[#fff]">
+        <nav className="flex flex-wrap items-center justify-between gap-4 md:gap-8 px-4 md:px-12 py-4 md:py-6 bg-navy-blue text-[#fff]">
             <Link to='/' className="shrink-0">
-                <img src={Logo} className="w-100" />
+                <img src={Logo} className="w-44 md:w-100" />
             </Link>
-            <div className="flex items-center gap-16">
+            {/* On phones the links sit on their own row under the logo, toggled by the menu button. */}
+            <div className={`${menuOpen ? "flex" : "hidden"} md:flex order-last md:order-none w-full md:w-auto flex-col md:flex-row items-start md:items-center gap-6 md:gap-16`} onClick={(e) => (e.target as HTMLElement).closest("a") && setMenuOpen(false)}>
                 <div className="relative group">
                     <button type="button" ref={findButtonRef} className="flex justify-center items-center" onClick={() => setTabOpen((isTabOpen) => isTabOpen === 0 ? null : 0)}>
                         Find
@@ -89,7 +92,8 @@ function Navbar() {
                     </div>
                 }
                 <div className="relative group" onClick={() => setTabOpen(3)}>
-                    <Link to='askmaizey' className="text-[#fff]">Ask MAIZEY</Link>
+                    {/* <Link to='askmaizey' className="text-[#fff]">Ask MAIZEY</Link> */}
+                    <a href="https://umgpt.umich.edu/maizey/fabnav" target="_blank" rel="noopener noreferrer" className="text-[#fff]">Ask MAIZEY</a>
                     <div className={`absolute bottom-0 left-0  h-0.5 ${tabOpen === 3 ? "w-full bg-main-bg" : "w-0 bg-maize transition-all group-hover:w-full"}`}></div>
                 </div>
                 {/* <div className="relative group" onClick={() => setTabOpen(5)}>
@@ -112,12 +116,15 @@ function Navbar() {
                     </div>
                 </div>
             </div> */}
-            <div>
+            <div className="flex items-center gap-2 ml-auto md:ml-0">
+                <button type="button" className="md:hidden" aria-label="Menu" onClick={() => setMenuOpen((menuOpen) => !menuOpen)}>
+                    <MenuIcon />
+                </button>
                 <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant="ghost"
-                        className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-0 p-0 shadow-none hover:bg-transparent hover:text-inherit focus-visible:bg-transparent aria-expanded:bg-transparent data-[state=open]:bg-transparent focus-visible:ring-2 focus-visible:ring-maize/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-blue"
+                        className="h-12 w-12 md:h-20 md:w-20 shrink-0 overflow-hidden rounded-full border-0 p-0 shadow-none hover:bg-transparent hover:text-inherit focus-visible:bg-transparent aria-expanded:bg-transparent data-[state=open]:bg-transparent focus-visible:ring-2 focus-visible:ring-maize/60 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-blue"
                     >
                         <img src={profilePhoto} alt="" className="h-full w-full object-cover" />
                     </Button>

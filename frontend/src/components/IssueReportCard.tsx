@@ -11,14 +11,14 @@ function IssueReportCard({ issueReportCard }: { issueReportCard: IssueReportCard
     const reportDetailPath = `/report-detail/${issueReportCard["issue_report_id"]}`;
 
     return (
-        <div className="relative flex justify-between items-center py-8">
-            <p className="absolute left-0">&#34;{issueReportCard.title}&#34;</p>
-            <p className="absolute left-1/7">{issueReportCard["issue_type"]}</p>
-            <p className="absolute left-2/7">{issueReportCard["equipment_name"]}</p>
-            <p className={`absolute left-3/7 rounded-2xl py-2 px-4 border ${issueReportCard["is_resolved"] ? "border-red bg-red-light" : "border-checkmark-green bg-checkmark-green-light"}`}>{issueReportCard["is_resolved"] ? "Closed" : "Open"}</p>
-            <p className="absolute left-4/7">{issueReportCard["reporter_first_name"]} {issueReportCard["reporter_last_name"]}</p>
-            <p className="absolute left-5/7">{issueReportCard["created_at"]}</p>
-            <Link to={reportDetailPath} className="absolute left-6/7 bg-arb-blue hover:bg-arb-blue-hover text-[#fff] font-medium py-2 px-4 rounded">
+        <div className="relative flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-0 md:justify-between py-6 md:py-8">
+            <p className="md:absolute md:left-0">&#34;{issueReportCard.title}&#34;</p>
+            <p className="md:absolute md:left-1/7">{issueReportCard["issue_type"]}</p>
+            <p className="md:absolute md:left-2/7">{issueReportCard["equipment_name"]}</p>
+            <p className={`md:absolute md:left-3/7 rounded-2xl py-2 px-4 border ${issueReportCard["is_resolved"] ? "border-red bg-red-light" : "border-checkmark-green bg-checkmark-green-light"}`}>{issueReportCard["is_resolved"] ? "Closed" : "Open"}</p>
+            <p className="md:absolute md:left-4/7">{issueReportCard["reporter_first_name"]} {issueReportCard["reporter_last_name"]}</p>
+            <p className="md:absolute md:left-5/7">{issueReportCard["created_at"]}</p>
+            <Link to={reportDetailPath} className="md:absolute md:left-6/7 bg-arb-blue hover:bg-arb-blue-hover text-[#fff] font-medium py-2 px-4 rounded">
                 View Request
             </Link>
         </div>

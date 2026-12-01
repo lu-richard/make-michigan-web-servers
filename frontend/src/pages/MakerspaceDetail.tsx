@@ -69,14 +69,14 @@ function MakerspaceDetail() {
                 loading ? <div className="h-[80vh]"><Loading /></div> :
                 makerspace ?
                 <>
-                    <div className="py-12 pl-56 pr-80 bg-arb-blue text-[#fff] flex justify-between">
+                    <div className="py-8 md:py-12 px-4 md:pl-56 md:pr-80 bg-arb-blue text-[#fff] flex flex-col md:flex-row gap-4 justify-between">
                         <div>
                             <h1 className="text-3xl font-bold">{makerspace["makerspace_name"]}</h1>
                             <p className="text-lg font-light mt-2">{makerspace.building}</p>
                             <p className="text-lg font-light">{makerspace.rooms?.map((room, index) => <span key={room}>{room}{index < makerspace.rooms!.length - 1 && ', '}</span>)}</p>
                             {
                                 makerspace.themes &&
-                                <div className="mt-4 flex">
+                                <div className="mt-4 flex flex-wrap gap-y-2">
                                     {makerspace.themes.map((tag) => <p key={tag} className="py-2 px-4 bg-maize rounded-3xl text-text mr-3 text-sm">{labels[tag as keyof typeof labels]}</p>)}
                                 </div>
                             }
@@ -91,15 +91,15 @@ function MakerspaceDetail() {
                             </ul>
                         </div>
                     </div>
-                    <div className="py-12 px-16">
-                        <div className="flex">
+                    <div className="py-8 md:py-12 px-4 md:px-16">
+                        <div className="flex flex-col md:flex-row gap-8 md:gap-0">
                             {
                                 coverImage &&
                                 <div>
-                                    <img src={coverImage} className="block mx-auto max-w-[45vw] self-start" />
+                                    <img src={coverImage} className="block mx-auto max-w-full md:max-w-[45vw] self-start" />
                                     {
                                         floorplanImage &&
-                                        <div className="mt-8 max-w-[45vw]">
+                                        <div className="mt-8 max-w-full md:max-w-[45vw]">
                                             <h4 className="text-xl font-medium">Floor Plan</h4>
                                             <div className="border-t"></div>
                                             <img src={floorplanImage} />
@@ -107,7 +107,7 @@ function MakerspaceDetail() {
                                     }    
                                 </div>
                             }
-                            <section className="text-lg ml-12">
+                            <section className="text-lg md:ml-12">
                                 <p className="mb-4">Current Status: {makerspace["makerspace_status"] || "N/A"}</p>
                                 <p>{makerspace.description}</p>
                                 <button type="button" className="mt-4 flex justify-center items-center cursor-pointer" onClick={() => setToggleEquipmentList((toggleEquipmentList) => !toggleEquipmentList)}>
@@ -129,7 +129,7 @@ function MakerspaceDetail() {
                                     <h4 className="underline">Contact</h4>
                                     <p>{makerspace["contact_email"]}<br />{`(${makerspace["contact_phone"].substring(0, 3)}) ${makerspace["contact_phone"].substring(3, 6)}-${makerspace["contact_phone"].substring(6)}`}</p>
                                 </div>
-                                <div className="grid grid-cols-3 gap-2 mt-12 ml-4">
+                                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-12 md:ml-4">
                                     {
                                         makerspace.staff_ids?.map((staffId) =>
                                         <div key={staffId} className="text-sm flex flex-col justify-center items-center py-8 bg-main-bg rounded-4xl drop-shadow-xl/20">

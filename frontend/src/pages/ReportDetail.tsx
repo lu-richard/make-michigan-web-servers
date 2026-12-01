@@ -42,7 +42,7 @@ function ReportDetail() {
                 loading ?
                 <div className="h-[80vh]"><Loading /></div> :
                 report ?
-                <div className="px-40 py-16 min-h-[70vh]">
+                <div className="px-4 md:px-40 py-8 md:py-16 min-h-[70vh]">
                     <div className="flex items-center">
                         <h1 className="text-3xl font-medium mr-16">&#34;{report.title}&#34;</h1>
                         <div className={`flex items-center ${report["is_resolved"] ? "text-checkmark-green" : "text-red"}`}>
@@ -59,7 +59,7 @@ function ReportDetail() {
                             }
                         </div>
                     </div>
-                    <div className="flex items-center gap-6 my-8">
+                    <div className="flex flex-wrap items-center gap-6 my-8">
                         <div className="flex justify-center gap-3 mr-8">
                             <ScheduleIcon />
                             <p className="text-lg">{report["created_at"]}</p>

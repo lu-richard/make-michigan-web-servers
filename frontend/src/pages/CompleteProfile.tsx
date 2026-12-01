@@ -30,8 +30,8 @@ function CompleteProfile() {
     const navigate = useNavigate();
 
     return (
-        <div className="flex flex-col justify-center items-center h-screen bg-navy-blue">
-            <div className="p-12 bg-main-bg rounded-3xl w-[40vw]">
+        <div className="flex flex-col justify-center items-center min-h-screen py-8 bg-navy-blue">
+            <div className="p-6 md:p-12 bg-main-bg rounded-3xl w-[90vw] md:w-[40vw]">
                 <h1 className="text-2xl font-semibold">Complete Your Profile</h1>
                 <div className="my-6 text-xl">
                     <p>Pronouns &#40;OPTIONAL&#41;</p>

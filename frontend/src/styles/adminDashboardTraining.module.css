@@ -67,3 +67,18 @@
     text-align: center;
     margin-top: 5rem;
 }
+
+/* Phones: the desktop layout positions columns at fixed offsets, so stack and shrink instead. */
+@media (max-width: 767px) {
+    .container {
+        padding-inline: 1rem;
+    }
+
+    .column-names {
+        display: none;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+}

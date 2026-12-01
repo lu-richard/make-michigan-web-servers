@@ -83,13 +83,13 @@ function EquipmentDetail() {
                 loading ? <div className="h-[80vh]"><Loading /></div> :
                 equipment ?
                 <>
-                    <div className="relative py-12 px-80 bg-arb-blue text-[#fff] flex justify-between font-light">
+                    <div className="relative py-8 md:py-12 px-4 md:px-120 bg-arb-blue text-[#fff] flex flex-col md:flex-row gap-4 justify-between font-light">
                         <div>
-                            <button className="absolute top-6 right-100 text-white" onClick={() => pinEquipment()}>
+                            <button className="absolute top-4 md:top-6 right-4 md:right-100 text-white" onClick={() => pinEquipment()}>
                                 {isPinned ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                                 <p>{isPinned ? "Unpin" : "Pin"}</p>
                             </button>
-                            <h1 className="text-4xl font-semibold">{equipment["equipment_type"]}<span className="ml-6 italic font-light text-2xl">{equipment["equipment_model_name"]}</span></h1>
+                            <h1 className="text-3xl md:text-4xl font-semibold">{equipment["equipment_type"]}<span className="block md:inline md:ml-6 italic font-light text-2xl">{equipment["equipment_model_name"]}</span></h1>
                             <section className="mt-4">
                                 <Link to={`/makerspace-detail/${equipment["makerspace_id"]}`} className="flex justify-center items-center gap-1 font-medium text-xl w-fit">
                                     <p>{equipment["makerspace_name"]}</p>
@@ -101,7 +101,7 @@ function EquipmentDetail() {
                         </div>
                         <div>
                             <h4 className="text-xl font-medium underline">Functions</h4>
-                            <p className="text-lg">{equipment.capabilities?.map((capability, index) => <span key={index}>{capability}{index < equipment.capabilities!.length - 1 && ', '}</span>)}</p>
+                            <p className="text-lg">{equipment.capabilities?.map((capability, index) => <span key={index}>{labels[capability as keyof typeof labels] ?? capability}{index < equipment.capabilities!.length - 1 && ', '}</span>)}</p>
                             <h4 className="text-xl font-medium mt-8">Necessary Credential:</h4>
                             {
                                 equipment["credential_model_id"] ?
@@ -113,9 +113,9 @@ function EquipmentDetail() {
                             }
                         </div>
                     </div>
-                    <div className="py-12 px-16 flex">
-                        {coverImage && <div className="block mx-auto w-1/2 px-36 self-start"><img src={coverImage} className="w-full" /></div>}
-                        <section className="text-xl ml-8 w-1/2">
+                    <div className="py-8 md:py-12 px-4 md:px-16 flex flex-col md:flex-row gap-8 md:gap-0">
+                        {coverImage && <div className="block mx-auto w-full md:w-1/2 md:px-36 self-start"><img src={coverImage} className="w-full" /></div>}
+                        <section className="text-xl md:ml-8 w-full md:w-1/2">
                             <section className="mb-12">
                                 <p><span className="font-medium">Current Status:</span> {equipment["equipment_status"] || "N/A"}</p>
                                 {

@@ -116,16 +116,16 @@ function MakerProfile() {
                 errorMessage ? <p className="text-center mt-[35vh]">{errorMessage}</p> :
                 <>
                     <DashboardNavBar />
-                    <div className="mx-24 my-12 flex flex-col gap-12">
+                    <div className="mx-4 md:mx-24 my-8 md:my-12 flex flex-col gap-8 md:gap-12">
                         <Card className="p-8">
                             <CardHeader>
                                 <CardTitle className="text-3xl font-bold">Welcome Back, {profile?.first_name ? profile.first_name : 'User'}!</CardTitle>
                                 <p>Track your trainings, reservations, events and makerspace access.</p>
                             </CardHeader>
                         </Card>
-                        <section className="flex flex-row justify-center items-stretch gap-4">
+                        <section className="flex flex-col md:flex-row justify-center items-stretch gap-4">
                             <Card className="w-full min-h-80 pt-0">
-                                <CardHeader className="flex flex-row justify-between px-12 py-3 bg-navy-blue">
+                                <CardHeader className="flex flex-row flex-wrap gap-2 justify-between px-4 md:px-12 py-3 bg-navy-blue">
                                     <CardTitle className="text-2xl font-bold text-white">Recent Certifications</CardTitle>
                                     <Button className="bg-maize text-black">
                                         <Link to={`/profile-creds-detail/${profile!.user_id}`}>
@@ -161,7 +161,7 @@ function MakerProfile() {
                                 
                             </Card>
                             <Card className="w-full min-h-80 pt-0">
-                                <CardHeader className="flex flex-row justify-between px-12 py-3 bg-navy-blue">
+                                <CardHeader className="flex flex-row flex-wrap gap-2 justify-between px-4 md:px-12 py-3 bg-navy-blue">
                                     <CardTitle className="text-2xl font-bold text-white">Pinned Equipment</CardTitle>
                                     <Button className="bg-maize text-black">
                                         <Link to={`/equipment`}>
@@ -181,11 +181,9 @@ function MakerProfile() {
                                                         <p>{pe.makerspace_name}</p>
                                                         <img className="max-w-24" src={equipmentImages[i]} />
                                                     </div>
-                                                    <div className="bg-black flex flex-col justify-center align-center px-2">
-                                                        <Link to={`/equipment-detail/${pe.equipment_id}`}>
-                                                            <ArrowForwardIcon className="text-white min-w-10 min-h-10" />
-                                                        </Link>
-                                                    </div>
+                                                    <Link to={`/equipment-detail/${pe.equipment_id}`} className="bg-black flex flex-col justify-center align-center px-2">
+                                                        <ArrowForwardIcon className="text-white min-w-10 min-h-10" />
+                                                    </Link>
                                                 </CardContent>
                                             </Card>
                                         )
@@ -195,7 +193,7 @@ function MakerProfile() {
                             </Card>
                         </section>
                         <Card className="min-h-80 pt-0">
-                            <CardHeader className="flex flex-row justify-between px-12 py-3 bg-navy-blue">
+                            <CardHeader className="flex flex-row flex-wrap gap-2 justify-between px-4 md:px-12 py-3 bg-navy-blue">
                                 <CardTitle className="text-2xl font-bold text-white">Wishlisted Credentials</CardTitle>
                                 <Button className="bg-maize text-black">
                                     <Link to={`trainings`}>
@@ -215,11 +213,9 @@ function MakerProfile() {
                                                     <p>{toTitleCase(wcm.credential_type)}</p>
                                                     <p>{wcm.makerspace_name}</p>
                                                 </div>
-                                                <div className="bg-black flex flex-col justify-center align-center px-2">
-                                                    <Link to={`/dashboard/trainings/training-detail/${wcm.makerspace_id}/${wcm.credential_model_id}`}>
-                                                        <ArrowForwardIcon className="text-white min-w-10 min-h-10" />
-                                                    </Link>
-                                                </div>
+                                                <Link to={`/dashboard/trainings/training-detail/${wcm.makerspace_id}/${wcm.credential_model_id}`} className="bg-black flex flex-col justify-center align-center px-2">
+                                                    <ArrowForwardIcon className="text-white min-w-10 min-h-10" />
+                                                </Link>
                                             </CardContent>
                                         </Card>
                                     )
@@ -228,7 +224,7 @@ function MakerProfile() {
                             
                         </Card>
                         <Card className="min-h-80 pt-0">
-                            <CardHeader className="px-12 py-3 bg-navy-blue">
+                            <CardHeader className="px-4 md:px-12 py-3 bg-navy-blue">
                                 <CardTitle className="text-2xl font-bold text-white">Issue Reports</CardTitle>
                             </CardHeader>
                             <CardContent>

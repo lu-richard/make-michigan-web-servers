@@ -73,7 +73,7 @@ function AdminAddEquipmentModel() {
             {
                 loading ? <div className="h-[80vh]"><Loading /></div> :
                 errorMessage ? <p className="text-center mt-[35vh]">{errorMessage}</p> :
-                <Card className="px-28 py-12 mx-60 my-12">
+                <Card className="px-4 md:px-28 py-8 md:py-12 mx-4 md:mx-60 my-8 md:my-12">
                     <CardHeader>
                         <CardTitle className="text-4xl">
                             Add Equipment Model

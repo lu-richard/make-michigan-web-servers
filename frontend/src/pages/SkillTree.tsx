@@ -187,12 +187,12 @@ export default function SkillTree() {
   return (
     <>
       <DashboardNavBar />
-      <div style={{ display: 'flex', height: '100vh' }}>
-        <Sidebar onSelect={(m: MakerspaceCardData) => setSelectedMakerspace(m)} />
+      <div className="flex flex-col md:flex-row md:h-screen">
+        <Sidebar className="w-full md:w-80 max-h-[40vh] md:max-h-none md:h-screen" onSelect={(m: MakerspaceCardData) => setSelectedMakerspace(m)} />
         <main
           style={{
             flex: 1,
-            overflowY: 'auto',
+            overflow: 'auto',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',       // horizontal centering

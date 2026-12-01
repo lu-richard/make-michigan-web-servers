@@ -74,3 +74,22 @@
     font-size: 1.3rem;
     margin: 5rem 0 19rem 0;
 }
+
+/* Phones: the desktop layout positions columns at fixed offsets, so stack and shrink instead. */
+@media (max-width: 767px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .student-name {
+        font-size: 2rem;
+    }
+
+    .column-names {
+        display: none;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+}

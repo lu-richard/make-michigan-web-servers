@@ -85,10 +85,9 @@ export default function Sidebar({ makerspaces: propsMakerspaces, onSelect, class
     <aside
       className={className}
       style={{
-        width: 320,
+        // Width and height come from className so the sidebar can stack above the tree on phones.
         padding: 12,
         borderRight: '1px solid #e6e6e6',
-        height: '100vh',           // fill viewport vertically
         display: 'flex',
         flexDirection: 'column',
         boxSizing: 'border-box',

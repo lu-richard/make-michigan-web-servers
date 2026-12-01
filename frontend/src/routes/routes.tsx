@@ -7,7 +7,7 @@ import EquipmentDetail from "../pages/EquipmentDetail";
 import MakerspaceCatalog from "../pages/MakerspaceCatalog";
 import MakerspaceDetail from "../pages/MakerspaceDetail";
 import MakerProfile from "../pages/MakerProfile";
-import AskMaizey from "../pages/AskMaizey";
+// import AskMaizey from "../pages/AskMaizey";
 import ProtectedRoute from "../components/ProtectedRoute";
 // import Training from "../pages/Training";
 import AdminDashboard from "../pages/AdminDashboard";
@@ -80,7 +80,7 @@ const routes = [
                     },
                     { path: 'report-detail/:id', element: <ReportDetail /> },
                     { path: 'profile-creds-detail/:id', element: <AdminProfileDetail /> },
-                    { path: 'askmaizey', element: <AskMaizey /> },
+                    // { path: 'askmaizey', element: <AskMaizey /> },
                     { path: 'profile-detail/:id', element: <ProfileHome /> },
                 ]
             },

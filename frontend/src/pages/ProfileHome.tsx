@@ -99,7 +99,7 @@ function ProfileHome() {
             {loading ? (
                 <Loading />
             ) : profile ? (
-                <div className="py-8 mx-32">
+                <div className="py-8 mx-4 md:mx-32">
                     {/* {page === 0 && <ProfileInfo profilePhoto={profilePhoto} profile={profile} />}
                     {page === 1 && <ProfileCertifications />}
                     {page === 2 && <ProfileSettings />} */}

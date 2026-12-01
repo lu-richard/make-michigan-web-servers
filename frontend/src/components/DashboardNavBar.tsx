@@ -11,13 +11,13 @@ function DashboardNavBar() {
     const location = useLocation();
 
     return (
-        <div className="flex justify-space-between items-center px-6 bg-main-bg shadow-sm h-16">
+        <div className="flex justify-space-between items-center px-2 md:px-6 bg-main-bg shadow-sm h-16 overflow-x-auto">
             <div className="flex h-full">
                 {tabs.map(tab => (
                     <Link
                         key={tab.to}
                         to={tab.to}
-                        className={`px-6 flex items-center h-full relative ${location.pathname === tab.to ? "text-navy-blue" : "text-neutral-400"}`}
+                        className={`px-3 md:px-6 whitespace-nowrap flex items-center h-full relative ${location.pathname === tab.to ? "text-navy-blue" : "text-neutral-400"}`}
                     >
                         {tab.label}
                     </Link>
