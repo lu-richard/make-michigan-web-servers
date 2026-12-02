@@ -19,6 +19,11 @@ export const options = {
     thresholds: {
         http_req_failed: ['rate<0.01'], // under 1% errors
         http_req_duration: ['p(95)<1000'], // 95% of requests under 1 second
+        // A threshold per page makes k6 print each page's timings separately, so a slow one stands out.
+        ...Object.fromEntries(
+            ['setup', 'me', 'equipment catalog', 'pins', 'equipment search', 'equipment detail', 'makerspace catalog', 'makerspace detail', 'credential detail', 'credential prereqs']
+                .map((name) => [`http_req_duration{name:${name}}`, ['max>=0']]),
+        ),
     },
 };
 
