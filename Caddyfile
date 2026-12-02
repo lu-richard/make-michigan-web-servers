@@ -1,9 +1,12 @@
 make.engin.umich.edu {
+    # Browsers that have visited once will only use HTTPS for this site for the next year.
+    header Strict-Transport-Security "max-age=31536000"
     reverse_proxy frontend:80
 }
 
+# Send anyone using the raw IP to the HTTPS domain instead of serving the site unencrypted.
 http://3.23.115.131 {
-    reverse_proxy frontend:80
+    redir https://make.engin.umich.edu{uri} permanent
 }
 
 http://localhost {

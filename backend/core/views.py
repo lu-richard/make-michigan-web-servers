@@ -148,12 +148,13 @@ class ViewWishlistedCredentialModelViewSet(OwnRowsUnlessStaffMixin, viewsets.Mod
 
 # Standard Table ViewSets
 
-class UserViewSet(viewsets.ModelViewSet):
+class UserViewSet(OwnRowsUnlessStaffMixin, viewsets.ModelViewSet):
     # Staff-only writes: users edit their own profile through /me/, whose serializer can't change roles.
     queryset = User.objects.all().order_by('user_id')
     serializer_class = UserSerializer
     pagination_class = StandardResultsSetPagination
     filterset_fields = ['uniqname']
+    owner_field = 'user_id'
 
 class MakerspaceViewSet(viewsets.ModelViewSet):
     queryset = Makerspace.objects.all()
