@@ -9,6 +9,7 @@ import AlyssaEmigh from '../assets/jpgs/Alyssa_Emigh.jpg';
 import TeresaZbiciak from '../assets/jpgs/Teresa_Zbiciak.jpg';
 import CharlieMichaels from '../assets/jpgs/Charlie_Michaels.jpg';
 import DonWirkner from '../assets/jpgs/Don_Wirkner.jpg';
+import JonYenkel from '../assets/jpgs/Jon_Yenkel.jpg';
 import MarkBrehob from '../assets/jpgs/Mark_Brehob.jpg';
 
 const headshots: { [key: string]: { imgPath?: string, title: string, email?: string, phone?: string } } = {
@@ -24,6 +25,8 @@ const headshots: { [key: string]: { imgPath?: string, title: string, email?: str
     "Teresa Zbiciak": { imgPath: TeresaZbiciak, title: "Lab Manager" },
     "Charlie Michaels": { imgPath: CharlieMichaels, title: "Managing Director" },
     "Don Wirkner": { imgPath: DonWirkner, title: "Instructional Lab Services Manager", email: "dwirkner@umich.edu", phone: "734-763-7472" },
+    "Michael Klein": { title: "Engineering Technician", email: "mmklein@umich.edu", phone: "734-764-5250" },
+    "Jon Yenkel": { imgPath: JonYenkel, title: "Engineering Technician", email: "jyenkel@umich.edu", phone: "734-232-8100" },
     "Mark Brehob": { imgPath: MarkBrehob, title: "Director", email: "brehob@umich.edu" },
 
 };

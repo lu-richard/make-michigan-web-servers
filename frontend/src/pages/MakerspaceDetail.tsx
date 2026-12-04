@@ -77,13 +77,13 @@ function MakerspaceDetail() {
                             {
                                 makerspace.themes &&
                                 <div className="mt-4 flex flex-wrap gap-y-2">
-                                    {makerspace.themes.map((tag) => <p key={tag} className="py-2 px-4 bg-maize rounded-3xl text-text mr-3 text-sm">{labels[tag as keyof typeof labels]}</p>)}
+                                    {makerspace.themes.map((tag) => <p key={tag} className="py-2 px-4 bg-maize rounded-3xl text-text mr-3 text-sm">{labels[tag as keyof typeof labels] ?? tag}</p>)}
                                 </div>
                             }
                         </div>
                         <div className="mt-2">
                             <h3 className="text-nowrap font-semibold text-xl">Who Can Use This Space?</h3>
-                            <ul>
+                            <ul className="list-disc pl-5">
                                 {
                                     makerspace.audience === null ?
                                     <li className="text-lg">Everyone</li> :
