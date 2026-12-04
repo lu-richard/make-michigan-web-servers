@@ -83,12 +83,11 @@ function EquipmentDetail() {
                 loading ? <div className="h-[80vh]"><Loading /></div> :
                 equipment ?
                 <>
-                    <div className="relative py-8 md:py-12 px-4 md:px-120 bg-arb-blue text-[#fff] flex flex-col md:flex-row gap-4 justify-between font-light">
-                        <div>
-                            <button className="absolute top-4 md:top-6 right-4 md:right-100 text-white" onClick={() => pinEquipment()}>
-                                {isPinned ? <BookmarkIcon /> : <BookmarkBorderIcon />}
-                                <p>{isPinned ? "Unpin" : "Pin"}</p>
-                            </button>
+                    <div className="py-8 md:py-12 px-4 md:px-16 bg-arb-blue text-[#fff] font-light">
+                        {/* Centered content block. Left column gets twice the width of the right. On phones the pin sits in the top-right
+                            corner (pr-14 keeps text clear of it); on desktop it sits beside the right column. */}
+                        <div className="relative max-w-5xl mx-auto pr-14 md:pr-0 flex flex-col md:flex-row gap-6 md:gap-8">
+                        <div className="md:flex-[2] min-w-0">
                             <h1 className="text-3xl md:text-4xl font-semibold">{equipment["equipment_type"]}<span className="block md:inline md:ml-6 italic font-light text-2xl">{equipment["equipment_model_name"]}</span></h1>
                             <section className="mt-4">
                                 <Link to={`/makerspace-detail/${equipment["makerspace_id"]}`} className="flex justify-center items-center gap-1 font-medium text-xl w-fit">
@@ -99,18 +98,25 @@ function EquipmentDetail() {
                                 <p className="text-lg">{equipment.rooms?.map((room, index) => <span key={room}>{room}{index < equipment.rooms!.length - 1 && ', '}</span>)}</p>
                             </section>
                         </div>
-                        <div>
-                            <h4 className="text-xl font-medium underline">Functions</h4>
-                            <p className="text-lg">{equipment.capabilities?.map((capability, index) => <span key={index}>{labels[capability as keyof typeof labels] ?? capability}{index < equipment.capabilities!.length - 1 && ', '}</span>)}</p>
-                            <h4 className="text-xl font-medium mt-8">Necessary Credential:</h4>
-                            {
-                                equipment["credential_model_id"] ?
-                                <Link to={`/dashboard/trainings/training-detail/${equipment["makerspace_id"]}/${equipment["credential_model_id"]}`} className="flex justify-center items-center gap-1 text-lg w-fit">
-                                    <p>{equipment["credential_model_name"]}</p>
-                                    <ArrowForwardIcon />
-                                </Link> :
-                                <p className="text-lg">Contact makerspace staff for training requirements</p>
-                            }
+                        <div className="md:flex-1 min-w-0 flex gap-6">
+                            <div className="flex-1 min-w-0">
+                                <h4 className="text-xl font-medium underline">Functions</h4>
+                                <p className="text-lg">{equipment.capabilities?.map((capability, index) => <span key={index}>{labels[capability as keyof typeof labels] ?? capability}{index < equipment.capabilities!.length - 1 && ', '}</span>)}</p>
+                                <h4 className="text-xl font-medium mt-8">Necessary Credential:</h4>
+                                {
+                                    equipment["credential_model_id"] ?
+                                    <Link to={`/dashboard/trainings/training-detail/${equipment["makerspace_id"]}/${equipment["credential_model_id"]}`} className="flex justify-center items-center gap-1 text-lg w-fit">
+                                        <p>{equipment["credential_model_name"]}</p>
+                                        <ArrowForwardIcon />
+                                    </Link> :
+                                    <p className="text-lg">Contact makerspace staff for training requirements</p>
+                                }
+                            </div>
+                            <button className="absolute top-0 right-0 md:static shrink-0 self-start flex flex-col items-center text-white" onClick={() => pinEquipment()}>
+                                {isPinned ? <BookmarkIcon /> : <BookmarkBorderIcon />}
+                                <p className="text-sm">{isPinned ? "Unpin" : "Pin"}</p>
+                            </button>
+                        </div>
                         </div>
                     </div>
                     <div className="py-8 md:py-12 px-4 md:px-16 flex flex-col md:flex-row gap-8 md:gap-0">
