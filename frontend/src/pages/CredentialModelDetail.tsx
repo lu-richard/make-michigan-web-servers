@@ -61,9 +61,15 @@ const useCredentialModelDetailData = () => {
 };
 
 function CredentialModelDetail() {
+    const [isInFlight, setIsInFlight] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { credentialModel, unlockedEquipment, selectedMakerspace, prereqMap, isWishlisted, setIsWishlisted, profile, loading } = useCredentialModelDetailData();
+
     const wishlistCredentialModel = async () => {
         try {
+            setErrorMessage(null);
+            setIsInFlight(true);
+
             if (!isWishlisted) {
                 const response = await apiPost('/wishlisted-credential-models/', {
                     user_id: profile!.user_id,
@@ -81,7 +87,11 @@ function CredentialModelDetail() {
             setIsWishlisted((p) => !p);
         }
         catch (e) {
+            setErrorMessage("Couldn't wishlist, try again");
             console.error((e as Error).message);
+        }
+        finally {
+            setIsInFlight(false);
         }
     };
 
@@ -91,9 +101,15 @@ function CredentialModelDetail() {
                 loading || !selectedMakerspace ? <div className="h-[80vh]"><Loading /></div> :
                 credentialModel ?
                 <div className="relative w-full h-full">
-                    <button className="absolute right-4 md:right-12 top-6 text-white" onClick={() => wishlistCredentialModel()}>
+                    <button className="absolute right-4 md:right-12 top-6 text-white" onClick={() => {
+                            if (!isInFlight) {
+                                wishlistCredentialModel();
+                            }
+                        }
+                    }>
                         {isWishlisted ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                         <p className="text-sm">{isWishlisted ? "Un-Wishlist" : "Wishlist"}</p>
+                        {errorMessage && <span role="alert" className="absolute top-full right-0 mt-1 z-10 whitespace-nowrap pointer-events-none px-2 py-1 rounded-md bg-white shadow font-normal text-red text-sm">{errorMessage}</span>}
                     </button>
                     <Link to="/dashboard/trainings" className="absolute top-5 left-5 text-[#fff]">
                         <ArrowBackIosIcon />

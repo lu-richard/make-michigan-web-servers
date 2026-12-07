@@ -14,9 +14,15 @@ function EquipmentCard({ equipmentCard, initIsPinned }: { equipmentCard: Equipme
     const equipmentDetailPath = `/equipment-detail/${equipmentCard["equipment_id"]}`;
     const [coverImage, setCoverImage] = useState<string | null>(null);
     const [isPinned, setIsPinned] = useState(initIsPinned);
+    const [isInFlight, setIsInFlight] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { profile } = useAppContext();
+    
     const pinEquipment = async () => {
         try {
+            setErrorMessage(null);
+            setIsInFlight(true);
+
             if (!isPinned) {
                 const response = await apiPost<PinnedEquipment>('/pinned-equipment/', {
                     user_id: profile!.user_id,
@@ -33,7 +39,11 @@ function EquipmentCard({ equipmentCard, initIsPinned }: { equipmentCard: Equipme
             setIsPinned((p) => !p);
         }
         catch (e) {
+            setErrorMessage("Couldn't wishlist, try again");
             console.error((e as Error).message);
+        }
+        finally {
+            setIsInFlight(false);
         }
     };
 
@@ -50,9 +60,15 @@ function EquipmentCard({ equipmentCard, initIsPinned }: { equipmentCard: Equipme
 
     return (
         <div className="relative flex flex-col bg-main-bg drop-shadow-xl/10 border border-neutral-300 rounded-2xl text-text">
-            <button className="absolute right-4 top-3" onClick={() => pinEquipment()}>
+            <button className="absolute right-4 top-3" onClick={() => {
+                    if (!isInFlight) {
+                        pinEquipment();
+                    }
+                }
+            }>
                 {isPinned ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                 <p className="text-xs">{isPinned ? "Unpin" : "Pin"}</p>
+                {errorMessage && <span role="alert" className="absolute top-full right-0 mt-1 z-10 whitespace-nowrap pointer-events-none px-2 py-1 rounded-md bg-white shadow font-normal text-red text-xs">{errorMessage}</span>}
             </button>
             <Link to={equipmentDetailPath} className="p-12">
                 {coverImage && <img src={coverImage} />}

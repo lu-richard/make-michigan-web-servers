@@ -54,13 +54,19 @@ const useEquipmentDetailData = () => {
 };
 
 function EquipmentDetail() {
+    const [isInFlight, setIsInFlight] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { equipment, coverImage, isPinned, setIsPinned, profile, loading } = useEquipmentDetailData();
+
     const pinEquipment = async () => {
         try {
+            setErrorMessage(null);
+            setIsInFlight(true);
+
             if (!isPinned) {
                 const response = await apiPost('/pinned-equipment/', {
-                    user: profile!.user_id,
-                    equipment: equipment!.equipment_id
+                    user_id: profile!.user_id,
+                    equipment_id: equipment!.equipment_id
                 });
 
                 console.log(response);
@@ -73,7 +79,11 @@ function EquipmentDetail() {
             setIsPinned((p) => !p);
         }
         catch (e) {
+            setErrorMessage("Couldn't wishlist, try again");
             console.error((e as Error).message);
+        }
+        finally {
+            setIsInFlight(false);
         }
     };
 
@@ -112,9 +122,15 @@ function EquipmentDetail() {
                                     <p className="text-lg">Contact makerspace staff for training requirements</p>
                                 }
                             </div>
-                            <button className="absolute top-0 right-0 md:static shrink-0 self-start flex flex-col items-center text-white" onClick={() => pinEquipment()}>
+                            <button className="absolute top-0 right-0 md:relative shrink-0 self-start flex flex-col items-center text-white" onClick={() => {
+                                    if (!isInFlight) {
+                                        pinEquipment();
+                                    }
+                                }
+                            }>
                                 {isPinned ? <BookmarkIcon /> : <BookmarkBorderIcon />}
                                 <p className="text-sm">{isPinned ? "Unpin" : "Pin"}</p>
+                                {errorMessage && <span role="alert" className="absolute top-full right-0 mt-1 z-10 whitespace-nowrap pointer-events-none px-2 py-1 rounded-md bg-white shadow font-normal text-red text-sm">{errorMessage}</span>}
                             </button>
                         </div>
                         </div>
@@ -126,7 +142,7 @@ function EquipmentDetail() {
                                 <p><span className="font-medium">Current Status:</span> {equipment["equipment_status"] || "N/A"}</p>
                                 {
                                     equipment.materials && equipment.materials.length > 0 &&
-                                    <p className="mt-4"><span className="font-medium">Accepted Materials:</span> {equipment.materials.join(', ')}</p>
+                                    <p className="mt-4"><span className="font-medium">Accepted Materials:</span>{equipment.materials.join(', ')}</p>
                                 }
                                 {
                                     typeof equipment["equipment_specific_specs"] === "object" && equipment["equipment_specific_specs"] && Object.entries(equipment["equipment_specific_specs"]).map(([key, value]) => <p key={key} className="mt-4"><span className="font-medium">{labels[key as keyof typeof labels] || key}:</span> {value as string}</p>)

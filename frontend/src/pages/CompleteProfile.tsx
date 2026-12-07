@@ -22,8 +22,8 @@ import { useAppContext } from '@/context/AppContext';
 import { useNavigate } from 'react-router-dom';
 
 function CompleteProfile() {
-    const [pronouns, setPronouns] = useState("");
     const [roles, setRoles] = useState<Set<string>>(new Set());
+    const [error, setError] = useState<string | null>(null);
     const roleOptions = ["undergrad_student", "grad_student"];
     // "alum", "shop_mentor", "shop_manager", "staff"
     const { setProfile } = useAppContext();
@@ -33,11 +33,8 @@ function CompleteProfile() {
         <div className="flex flex-col justify-center items-center min-h-screen py-8 bg-navy-blue">
             <div className="p-6 md:p-12 bg-main-bg rounded-3xl w-[90vw] md:w-[40vw]">
                 <h1 className="text-2xl font-semibold">Complete Your Profile</h1>
-                <div className="my-6 text-xl">
-                    <p>Pronouns &#40;OPTIONAL&#41;</p>
-                    <input type="text" value={pronouns} placeholder="she/her" className="p-2 text-[0.95rem] w-full mt-1.5 border rounded-md" onChange={(e) => setPronouns(e.target.value)} />
-                </div>
-                <Field className="max-w-96 w-full">
+                <p className="mt-2 text-neutral-600">Tell us a bit about yourself to personalize your training paths. This only takes a few seconds.</p>
+                <Field className="max-w-96 w-full mt-8">
                     <FieldLabel>Roles</FieldLabel>
                     <Card>
                         <CardContent>
@@ -89,13 +86,16 @@ function CompleteProfile() {
                 <Button className="w-full mt-16"
                     onClick={
                         async () => {
+                            if (roles.size === 0) {
+                                setError("Please add at least one role.");
+                                return;
+                            }
+
+                            setError(null);
+
                             try {
-                                if (roles.size === 0) {
-                                    throw new Error("Failed to submit due to missing fields");
-                                }
 
                                 const response = await apiPatch<ProfileData>(`/me/`, {
-                                        pronouns: pronouns === "" ? null : pronouns,
                                         roles: Array.from(roles),
                                         profile_completed: true
                                     }
@@ -105,13 +105,15 @@ function CompleteProfile() {
                                 navigate('/');
                             }
                             catch (e) {
-                                console.log((e as Error).message);
+                                console.error((e as Error).message);
+                                setError("Couldn't save your profile. Please try again.");
                             }
                         }
                     }
                 >
                     Submit
                 </Button>
+                {error && <p role="alert" className="mt-3 text-center text-red-700">{error}</p>}
             </div>
         </div>
     );
